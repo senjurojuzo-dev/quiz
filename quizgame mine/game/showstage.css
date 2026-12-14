@@ -1,0 +1,304 @@
+/* GAME SHOW ARENA: restyles the main arena screen only (wheel, contestant plates, title, lower third).
+   Loaded after arena-reference.css. Delete its <link> in index.html to go back to the old look.
+   Palette: midnight #050824, show blue #22339a, marquee gold #ffc933, cranberry #d5172f, pine #0f7a4a, snow #f7f1df */
+
+/* ---------- Stage: midnight blue, crossing spotlights, gold floor glow, Christmas-colour marquee ---------- */
+body.arena-reference #screenArena{
+  background:
+    radial-gradient(ellipse 34% 8% at 50% 93%,rgba(255,201,51,.55),transparent),
+    radial-gradient(ellipse 58% 58% at 50% 50%,#2a3fae 0%,#101a5c 48%,#050824 100%);
+}
+body.arena-reference #screenArena::before{
+  left:0;top:0;width:100%;height:100%;border-radius:0;animation:showBeam 6s ease-in-out infinite alternate;
+  background:
+    conic-gradient(from 152deg at 8% -6%,transparent 0 6deg,rgba(130,180,255,.30) 13deg,transparent 24deg),
+    conic-gradient(from 184deg at 92% -6%,transparent 0 6deg,rgba(255,120,160,.26) 13deg,transparent 24deg),
+    conic-gradient(from 168deg at 50% -10%,transparent 0 5deg,rgba(255,226,122,.16) 11deg,transparent 20deg);
+}
+body.arena-reference #screenArena::after{
+  top:0;height:30px;border:0;
+  background:
+    radial-gradient(circle at 12px 15px,#ff3b4e 0 8px,transparent 9px) 0 0/72px 30px repeat-x,
+    radial-gradient(circle at 12px 15px,#ffe27a 0 8px,transparent 9px) 24px 0/72px 30px repeat-x,
+    radial-gradient(circle at 12px 15px,#3ddc84 0 8px,transparent 9px) 48px 0/72px 30px repeat-x;
+  animation:showBulbs 1.2s steps(1) infinite;
+}
+@keyframes showBeam{from{opacity:.55}to{opacity:1}}
+@keyframes showBulbs{
+  0%{background-position:0 0,24px 0,48px 0}
+  33%{background-position:24px 0,48px 0,72px 0}
+  66%{background-position:48px 0,72px 0,96px 0}
+}
+
+/* ---------- Title: marquee lettering, a red and a green star for the holiday ---------- */
+body.arena-reference #screenArena .year-end-title{
+  top:40px;font:400 92px/1 'Lilita One',Impact,sans-serif;letter-spacing:.015em;color:#ffd34d;
+  text-shadow:0 5px 0 #c0102e,0 10px 0 #050824,0 0 46px rgba(255,201,51,.55);
+}
+body.arena-reference #screenArena .year-end-title::before,
+body.arena-reference #screenArena .year-end-title::after{content:'\2726';font-size:.5em;vertical-align:.35em;margin:0 .55em;text-shadow:none}
+body.arena-reference #screenArena .year-end-title::before{color:#3ddc84}
+body.arena-reference #screenArena .year-end-title::after{color:#ff3b4e}
+
+/* ---------- The wheel: gold frame, chasing red, white and green bulbs, glossy glass ---------- */
+body.arena-reference #screenArena .wheel-bezel{
+  background:conic-gradient(#fff3b0,#d9a23a 12%,#fff0a8 25%,#8a5a12 40%,#ffe27a 55%,#d9a23a 70%,#fff3b0 85%,#a87420);
+  box-shadow:0 0 0 8px #3a2205,0 22px 0 #02041a,0 0 130px rgba(255,201,51,.7);
+}
+body.arena-reference #screenArena .wheel-bezel::after{inset:7px;border:4px solid #fff7d1;opacity:.9}
+body.arena-reference #screenArena .wheel-bezel::before{
+  inset:35px;border:0;border-radius:50%;z-index:3;pointer-events:none;box-shadow:inset 0 0 0 5px rgba(58,34,5,.9);
+  background:radial-gradient(ellipse 62% 40% at 34% 20%,rgba(255,255,255,.26),transparent 72%);
+}
+body.arena-reference #screenArena .rim-bulb{
+  --c:#ff3b4e;width:24px;height:24px;margin:-12px 0 0 -12px!important;border-radius:50%;
+  background:var(--c);opacity:.32;box-shadow:inset 0 -4px 6px rgba(0,0,0,.4);transition:opacity .08s;
+}
+body.arena-reference #screenArena .rim-bulb:nth-child(3n+2){--c:#fff3c4}
+body.arena-reference #screenArena .rim-bulb:nth-child(3n){--c:#3ddc84}
+body.arena-reference #screenArena .rim-bulb.is-lit{opacity:1;box-shadow:0 0 20px 7px var(--c),inset 0 3px 5px rgba(255,255,255,.75)}
+body.arena-reference #screenArena .flapper-mount{top:-34px}
+body.arena-reference #screenArena .flapper-pointer{
+  border-left-width:46px;border-right-width:46px;border-top:84px solid #ffd34d;filter:drop-shadow(0 8px 0 #02041a) drop-shadow(0 0 22px rgba(255,201,51,.9));
+}
+body.arena-reference #screenArena .flapper-pin{
+  width:34px;height:34px;border:5px solid #fff7d1;background:radial-gradient(circle at 35% 30%,#ff8a99,#d5172f 60%,#6b0a1a);box-shadow:0 0 18px #ff3b4e;
+}
+body.arena-reference #screenArena .wheel-hub{
+  width:190px;height:190px;border:10px solid #ffd34d;
+  background:radial-gradient(circle at 35% 28%,#ff7b8c,#d5172f 55%,#6b0a1a);
+  box-shadow:0 0 0 6px #7a4b00,0 0 50px rgba(255,201,51,.85);
+}
+body.arena-reference #screenArena .wheel-hub::before{text-shadow:0 4px 0 #6b0a1a}
+body.arena-reference .reference-tree{background:linear-gradient(180deg,#27b76c,#0a5c34)}
+
+/* ---------- Contestant plates: slanted game-show nameplates with a prize counter ---------- */
+body.arena-reference #screenArena .roster-item{
+  --edge:#9fb4ff;--fill:linear-gradient(180deg,#22339a,#070c36);
+  isolation:isolate;height:124px;min-height:124px;padding:0 72px 18px 36px;border:0;border-radius:0;box-shadow:none;
+  background:var(--edge);color:#fff;clip-path:polygon(0 0,100% 0,93% 100%,0 100%);
+}
+body.arena-reference #screenArena .roster-item:nth-child(n+7){padding:0 36px 18px 72px;clip-path:polygon(7% 0,100% 0,100% 100%,0 100%)}
+body.arena-reference #screenArena .roster-item::before{content:"";position:absolute;inset:5px;z-index:-1;background:var(--fill);clip-path:inherit}
+body.arena-reference #screenArena .roster-player-name{font:400 54px/1 'Lilita One',Impact,sans-serif;text-shadow:0 4px 0 rgba(0,0,0,.45)}
+body.arena-reference #screenArena .roster-player-name.is-wrapped{white-space:normal;overflow-wrap:anywhere;text-overflow:clip;line-height:.9}
+body.arena-reference #screenArena .roster-badge{left:36px;bottom:12px;font:400 21px/1 'Lilita One',Impact,sans-serif;letter-spacing:.05em;color:#ffc933}
+body.arena-reference #screenArena .roster-item:nth-child(n+7) .roster-badge{left:72px}
+body.arena-reference #screenArena .roster-item .coin-purse{align-self:center;margin-top:18px}
+body.arena-reference #screenArena .roster-item .coin-amount{
+  padding:4px 18px 6px;border:3px solid #ffc933;border-radius:999px;background:#050824;color:#ffc933;font:400 36px/1 'Anton',Impact,sans-serif;letter-spacing:.03em;
+}
+body.arena-reference #screenArena .roster-item.is-ticked-a{--edge:#fff;--fill:linear-gradient(180deg,#ffd75e,#b8790a);color:#3a0710}
+body.arena-reference #screenArena .roster-item.is-ticked-a .roster-player-name{text-shadow:none}
+body.arena-reference #screenArena .roster-item.is-selected-a{--edge:#fff;--fill:linear-gradient(180deg,#2aa0ff,#0a4fb5);color:#fff;animation:showLit .5s ease-in-out infinite alternate}
+body.arena-reference #screenArena .roster-item.is-selected-b{--edge:#fff;--fill:linear-gradient(180deg,#ff3a5f,#9b0a2a);color:#fff;animation:showLit .5s ease-in-out infinite alternate}
+body.arena-reference #screenArena .roster-item.is-advancing{--edge:#b9ffd6;--fill:linear-gradient(180deg,#22d66f,#08753a);color:#fff}
+body.arena-reference #screenArena .roster-item.is-champion{--edge:#fff;--fill:linear-gradient(180deg,#ffd75e,#b8790a);color:#3a0710}
+body.arena-reference #screenArena .roster-item.is-eliminated{filter:grayscale(1) brightness(.5);opacity:.6}
+@keyframes showLit{from{filter:brightness(1)}to{filter:brightness(1.35)}}
+
+/* ---------- Lower third: blue corner vs red corner, gold VS medallion ---------- */
+body.arena-reference #screenArena .selected-banner{
+  --edge:#9fb4ff;--fill:linear-gradient(180deg,#2a46c8,#0a1450);
+  isolation:isolate;border:0;border-radius:0;box-shadow:none;background:var(--edge)!important;color:#fff;clip-path:polygon(0 0,100% 0,92% 100%,0 100%);
+}
+body.arena-reference #screenArena .selected-banner.banner-b{--fill:linear-gradient(180deg,#d8203f,#5c0716);clip-path:polygon(8% 0,100% 0,100% 100%,0 100%)}
+body.arena-reference #screenArena .selected-banner::before{content:"";position:absolute;inset:6px;z-index:-1;background:var(--fill);clip-path:inherit}
+body.arena-reference #screenArena .selected-banner.is-locked{--edge:#fff;color:#fff}
+body.arena-reference #screenArena .selected-banner.is-locked.banner-a{--fill:linear-gradient(180deg,#2aa0ff,#0a4fb5);background:var(--edge)!important;color:#fff;border:0}
+body.arena-reference #screenArena .selected-banner.is-locked.banner-b{--fill:linear-gradient(180deg,#ff3a5f,#9b0a2a);background:var(--edge)!important;color:#fff;border:0}
+body.arena-reference #screenArena .banner-status{color:#ffc933;font-size:29px;letter-spacing:.06em}
+body.arena-reference #screenArena .banner-player{color:#fff;font-size:56px;text-shadow:0 4px 0 rgba(0,0,0,.45)}
+body.arena-reference #screenArena .matchup-vs{
+  border:6px solid #fff;background:radial-gradient(circle at 35% 28%,#fff0a8,#ffc933 52%,#b57400);color:#7a0a1c;
+  box-shadow:0 0 46px rgba(255,201,51,.9),0 8px 0 #02041a;font-size:58px;
+}
+
+@media (prefers-reduced-motion:reduce){
+  body.arena-reference #screenArena::before,body.arena-reference #screenArena::after,body.arena-reference #screenArena .roster-item{animation:none!important}
+}
+
+.game-session-badge{
+  position:fixed;z-index:30;top:14px;left:14px;max-width:min(460px,calc(100vw - 28px));margin:0;padding:9px 13px;
+  border:1px solid rgba(255,201,51,.55);border-radius:999px;background:rgba(5,8,36,.88);color:#ffe27a;
+  box-shadow:0 6px 24px rgba(0,0,0,.4);font:800 12px/1.35 'Plus Jakarta Sans',sans-serif;letter-spacing:.08em;text-align:center;
+  backdrop-filter:blur(12px)
+}
+.game-session-badge[data-mode="live"]{border-color:rgba(255,59,78,.75);color:#ffb5bd}
+.game-session-badge[data-mode="test"]{border-color:rgba(255,201,51,.75);color:#ffe27a}
+.game-session-badge[data-status="error"]{border-color:rgba(255,120,110,.8);color:#ffc1ba}
+
+@media (min-width: 1500px) and (min-height: 760px) {
+  body.arena-reference #duelOverlay .duel-modal {
+    justify-content: center;
+    gap: 1vh;
+    padding: 1.5vh 2.5vw;
+  }
+
+  body.arena-reference #duelOverlay .duel-matchup-bar {
+    grid-template-columns: minmax(0, 1fr) minmax(200px, 22vh) minmax(0, 1fr);
+  }
+
+  body.arena-reference #duelOverlay .fighter-chip {
+    height: 16vh;
+  }
+
+  body.arena-reference .duel-timer-box {
+    width: 22vh !important;
+    height: 22vh !important;
+  }
+
+  body.arena-reference .duel-timer-box .timer-seconds {
+    font-size: 13vh !important;
+  }
+
+  body.arena-reference #duelOverlay .duel-prize-line {
+    font-size: min(2.8vw, 4.4vh);
+  }
+
+  body.arena-reference #duelOverlay .question-stage {
+    gap: 1.8vh;
+  }
+
+  body.arena-reference #duelOverlay .q-category .category-icon {
+    font-size: 1.25em;
+  }
+
+  body.arena-reference #duelOverlay .answer-choices:not([hidden]) {
+    gap: 2.4vh 0;
+    margin-top: .8vh;
+  }
+
+  body.arena-reference #duelOverlay .q-category {
+    font-size: min(3.2vw, 5.5vh);
+  }
+
+  body.arena-reference #duelOverlay .question-text {
+    margin-top: clamp(8px, 1.2vh, 18px);
+    min-height: 15vh;
+    padding: 1vh 2vw;
+    font-size: min(4.2vw, 7.4vh);
+    line-height: 1.08;
+    overflow-wrap: anywhere;
+  }
+
+  body.arena-reference #duelOverlay .answer-choices:not([hidden]) {
+    gap: 1vh;
+  }
+
+  body.arena-reference #duelOverlay .answer-choice {
+    height: auto;
+    min-height: 8vh;
+    padding: 1vh 2vw 1vh 4vw;
+    font-size: min(2.8vw, 4.8vh);
+    overflow-wrap: anywhere;
+  }
+
+  body.arena-reference #duelOverlay .choice-letter {
+    position: relative;
+    z-index: 1;
+    flex: 0 0 1.5em;
+    text-align: center;
+  }
+}
+
+@media (min-width: 900px) and (max-height: 850px) {
+  body.arena-reference #duelOverlay .duel-modal {
+    justify-content: center;
+    gap: .6vh;
+    padding: 1vh 2vw;
+  }
+
+  body.arena-reference #duelOverlay .fighter-chip {
+    height: clamp(90px, 14vh, 130px);
+  }
+
+  body.arena-reference #duelOverlay .duel-timer-box {
+    width: clamp(108px, 18vh, 155px) !important;
+    height: clamp(108px, 18vh, 155px) !important;
+  }
+
+  body.arena-reference #duelOverlay .duel-timer-box .timer-seconds {
+    font-size: clamp(65px, 12vh, 90px) !important;
+  }
+
+  body.arena-reference #duelOverlay .question-stage {
+    gap: 1vh;
+  }
+
+  body.arena-reference #duelOverlay .question-text {
+    margin-top: clamp(6px, 0.8vh, 12px);
+    min-height: clamp(100px, 14vh, 150px);
+    padding: 1.5vh 5vw;
+    font-size: clamp(40px, 4.6vw, 64px);
+  }
+
+  body.arena-reference #duelOverlay .answer-choice {
+    height: clamp(52px, 7vh, 65px);
+    font-size: clamp(26px, 2.8vw, 40px);
+  }
+}
+
+body.arena-reference #duelOverlay .duel-modal:has(.duel-feedback:not([hidden])) {
+  z-index: 3;
+  justify-content: flex-start;
+  gap: 1vh;
+}
+
+body.arena-reference #duelOverlay .duel-modal:has(.duel-feedback:not([hidden])) .question-stage {
+  display: none;
+}
+
+body.arena-reference #duelOverlay .duel-modal:has(.duel-feedback:not([hidden])) .duel-feedback:not([hidden]) {
+  position: absolute;
+  inset: 0;
+  z-index: 4;
+  display: grid;
+  width: auto;
+  margin: 0;
+  padding: 0 5vw;
+  place-items: center;
+  align-content: center;
+  gap: 1vh;
+  background: none;
+  border: 0;
+  box-shadow: none;
+}
+
+body.arena-reference #duelOverlay .duel-modal:has(.duel-feedback:not([hidden])) .feedback-msg {
+  max-width: min(94vw, 1700px);
+  margin: 0 auto;
+  font-size: clamp(42px, min(7vw, 10vh), 112px);
+  line-height: 1.08;
+  text-align: center;
+  overflow-wrap: anywhere;
+  text-wrap: balance;
+  text-shadow:
+    0 0 .15em rgba(255, 255, 255, .45),
+    0 0 .35em var(--category-accent, #ffc933),
+    0 0 .8em color-mix(in srgb, var(--category-accent, #ffc933) 75%, transparent);
+}
+
+body.arena-reference #duelOverlay .duel-modal:has(.duel-feedback:not([hidden])) .feedback-answer:not([hidden]) {
+  max-width: min(94vw, 1700px);
+  margin: 0 auto;
+  color: #ffe27a;
+  font: 400 clamp(40px, min(4.5vw, 7.2vh), 92px)/1.12 'Lilita One', sans-serif;
+  text-align: center;
+  text-wrap: balance;
+  overflow-wrap: anywhere;
+  transform: translateY(clamp(12px, 3vh, 40px));
+  text-shadow: 0 0 .25em rgba(255, 255, 255, .5), 0 0 .8em rgba(255, 201, 51, .8);
+}
+
+body.arena-reference #duelOverlay .fighter-chip.fighter-a {
+  filter:
+    drop-shadow(0 0 1.8vh rgba(65, 160, 255, .95))
+    drop-shadow(0 0 4.2vh rgba(65, 160, 255, .75));
+}
+
+body.arena-reference #duelOverlay .fighter-chip.fighter-b {
+  filter:
+    drop-shadow(0 0 1.8vh rgba(255, 55, 90, .95))
+    drop-shadow(0 0 4.2vh rgba(255, 55, 90, .75));
+}

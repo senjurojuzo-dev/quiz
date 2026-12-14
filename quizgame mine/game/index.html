@@ -1,0 +1,443 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Kung May Alam Ka, May Pera Ka — Holiday Studio Edition</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Anton&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Sedgwick+Ave+Display&family=Shojumaru&family=Syne:wght@700;800&family=Yuji+Boku&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css?v=champion-risk-fullscreen-20261214" />
+</head>
+<body class="is-entering">
+  <!-- Studio Ambient Architecture -->
+  <div class="bg-stage" aria-hidden="true">
+    <iframe class="room-backdrop" src="room-backdrop.html" title="" tabindex="-1" aria-hidden="true"></iframe>
+    <div class="aurora-layer aurora-1"></div>
+    <div class="aurora-layer aurora-2"></div>
+    <div class="spotlight spotlight-left"></div>
+    <div class="spotlight spotlight-right"></div>
+    <div class="studio-vignette"></div>
+    <div class="stage-floor"></div>
+  </div>
+
+  <!-- Architectural Warm LED Light Strand -->
+  <header class="fairy-lights" aria-hidden="true" id="fairyLights"></header>
+
+  <!-- Full-Screen Volumetric Snow & Celebration Canvases -->
+  <canvas id="snowCanvas" aria-hidden="true"></canvas>
+  <canvas id="fxCanvas" aria-hidden="true"></canvas>
+
+  <!-- Floating Glass Studio HUD -->
+  <nav class="top-hud" aria-label="Game controls" hidden>
+    <div class="hud-left"></div>
+    <div class="hud-right">
+      <button class="hud-pill" id="btnManageLot" type="button" title="Log in to manage players and questions (Ctrl+Shift+A)">
+        <svg class="hud-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+          <circle cx="9" cy="8" r="3.5"/>
+          <path d="M2.5 19.5c.8-3 3.4-4.5 6.5-4.5s5.7 1.5 6.5 4.5" stroke-linecap="round"/>
+          <circle cx="17" cy="9.5" r="2.5"/>
+          <path d="M17.5 15c2.2.3 3.7 1.6 4.2 3.8" stroke-linecap="round"/>
+        </svg>
+        <span>Manage</span>
+      </button>
+      <button class="hud-pill" id="btnSoundToggle" type="button" aria-pressed="true" title="Toggle Sound Effects">
+        <span class="hud-icon" id="soundIcon" aria-hidden="true">
+          <svg class="hud-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+            <path d="M11 5L6 9H3v6h3l5 4V5z" stroke-linejoin="round"/>
+            <path d="M15.5 8.5a5 5 0 0 1 0 7M18.5 6a8.5 8.5 0 0 1 0 12" stroke-linecap="round"/>
+          </svg>
+        </span>
+        <span id="soundLabel">Audio On</span>
+      </button>
+    </div>
+  </nav>
+
+  <!-- =========================================================
+       MAIN ARENA: SINGLE ROULETTE & VS CLASH STAGE
+  ========================================================== -->
+  <main id="app">
+    <section class="screen screen-arena is-active" id="screenArena" aria-label="Player Elimination Tournament">
+      <!-- Broadcast Scoreboard Bar -->
+      <div class="scoreboard-bar tournament-scoreboard">
+        <div class="round-center-pill tournament-round-pill">
+          <span class="round-kicker"><span id="roundTitle">ROUND</span> <strong id="roundNumber">1</strong></span>
+          <span class="mini-show-title">SINGLE-ELIMINATION SHOWDOWN</span>
+          <span class="tournament-status" id="tournamentStatus">Spin to select two players</span>
+          <span class="tournament-count" id="tournamentCount">16 players remaining</span>
+        </div>
+      </div>
+
+      <!-- Centered Single Roulette Stage -->
+      <div class="arena-center-layout">
+        <div class="wheels-stage">
+          <div class="wheel-pod single-wheel-pod" id="wheelPod">
+            <div class="wheel-label" id="wheelStatusLabel">PLAYER ROULETTE</div>
+            <div class="wheel-bezel">
+              <div class="flapper-mount" id="flapper" aria-hidden="true">
+                <div class="flapper-pin"></div>
+                <div class="flapper-pointer"></div>
+              </div>
+              <div class="marquee-bulbs" id="bulbs" aria-hidden="true"></div>
+              <canvas id="wheelCanvas" width="460" height="460" aria-label="Player selection roulette wheel"></canvas>
+              <div class="wheel-holiday-crown" aria-hidden="true">
+                <span class="crown-leaf leaf-left"></span>
+                <span class="crown-leaf leaf-center"></span>
+                <span class="crown-leaf leaf-right"></span>
+                <span class="crown-berry berry-left"></span>
+                <span class="crown-berry berry-center"></span>
+                <span class="crown-berry berry-right"></span>
+                <span class="crown-bell"></span>
+              </div>
+              <span class="wheel-side-star" aria-hidden="true">✦</span>
+              <div class="wheel-hub hub-a" aria-hidden="true">PICK</div>
+            </div>
+          </div>
+
+          <div class="matchup-picks" aria-label="Selected matchup" aria-live="polite">
+            <div class="selected-banner banner-a" id="selectedBannerA">
+              <span class="banner-status">FIRST PICK</span>
+              <strong class="banner-player" id="winnerNameA">—</strong>
+            </div>
+            <div class="selected-banner banner-b" id="selectedBannerB">
+              <span class="banner-status">OPPONENT</span>
+              <strong class="banner-player" id="winnerNameB">—</strong>
+            </div>
+          </div>
+          <p class="keyboard-hint" id="keyboardHint">Click the wheel or press SPACE to spin</p>
+        </div>
+
+        <!-- UNIFIED SHARED PLAYER LOT PANEL -->
+        <button class="roster-toggle" id="btnToggleRoster" type="button" aria-expanded="false" aria-controls="sharedLotPanel">
+          <span id="rosterToggleLabel">Show player lot</span>
+          <span class="roster-toggle-count" id="rosterToggleCount">16 remaining</span>
+          <span class="roster-toggle-chevron" aria-hidden="true">⌄</span>
+        </button>
+        <section class="shared-lot-panel glass-reactive" id="sharedLotPanel" aria-labelledby="sharedLotHeading" hidden>
+          <div class="shared-lot-header">
+            <div class="shared-lot-title-group">
+              <h2 id="sharedLotHeading">Shared Player Lot</h2>
+              <span class="roster-count" id="sharedLotCount">16 Players</span>
+              <span class="shared-lot-note">16 players · first to 2, then 2, 3, and 5 points</span>
+            </div>
+            <button class="btn-secondary btn-sm-pill" id="btnEditLotInline" type="button">
+              Manage Players
+            </button>
+          </div>
+          <ul class="shared-lot-grid" id="sharedLotList"></ul>
+        </section>
+      </div>
+    </section>
+  </main>
+
+  <!-- =========================================================
+       OVERLAY: TEKKEN-STYLE VIOLENT NAMETAG VS CLASH
+  ========================================================== -->
+  <div class="clash-overlay" id="clashOverlay" hidden role="dialog" aria-modal="true" aria-labelledby="clashTitle">
+    <h2 class="sr-only" id="clashTitle">Contender Face-Off Clash</h2>
+    <div class="clash-letterbox top" aria-hidden="true"></div>
+    <div class="clash-letterbox bottom" aria-hidden="true"></div>
+
+    <div class="clash-bg-split" aria-hidden="true">
+      <div class="split-half split-left"></div>
+      <div class="split-half split-right"></div>
+    </div>
+
+    <div class="clash-impact-flash" aria-hidden="true"></div>
+
+    <div class="clash-arena-rig" id="clashStage">
+      <div class="clash-final-banner" aria-hidden="true">FINAL ROUND</div>
+      <div class="vs-vortex-blades" aria-hidden="true">
+        <span class="vortex-blade blade-1"></span>
+        <span class="vortex-blade blade-2"></span>
+        <span class="vortex-blade blade-3"></span>
+      </div>
+      <div class="vs-x-flare" aria-hidden="true">
+        <span class="x-arm arm-1"></span>
+        <span class="x-arm arm-2"></span>
+      </div>
+      <div class="clash-shockwave" id="clashShockwave" aria-hidden="true"></div>
+      <div class="clash-shockwave ring-2" aria-hidden="true"></div>
+
+      <div class="clash-duel-row">
+        <div class="clash-nametag tag-a" id="clashTagA">
+          <strong class="clash-player-name" id="clashNameA">—</strong>
+          <span class="clash-prize-stack" id="clashPrizeA"></span>
+        </div>
+
+        <div class="clash-vs-core" id="clashVsCore">
+          <div class="vs-lens-glint glint-top" aria-hidden="true"></div>
+          <span class="vs-glyph">VS</span>
+          <div class="vs-lens-glint glint-bottom" aria-hidden="true"></div>
+        </div>
+
+        <div class="clash-nametag tag-b" id="clashTagB">
+          <strong class="clash-player-name" id="clashNameB">—</strong>
+          <span class="clash-prize-stack" id="clashPrizeB"></span>
+        </div>
+      </div>
+    </div>
+    <p class="press-space-prompt clash-space-prompt" id="clashSpacePrompt" hidden>PRESS SPACE TO DRAW CATEGORY</p>
+  </div>
+
+  <!-- Animated fair draw for the next match's randomized quiz category -->
+  <div class="category-draw-overlay" id="categoryDrawOverlay" hidden role="dialog" aria-modal="true" aria-labelledby="categoryDrawTitle">
+    <div class="category-draw-panel">
+      <div class="category-match-strip" id="categoryMatchStrip" aria-label="Current matchup">
+        <span id="categoryMatchA">Player 1</span><b class="match-strip-vs">VS</b><span id="categoryMatchB">Player 2</span>
+      </div>
+      <div class="follow-up-slate" id="followUpSlate" hidden>
+        <strong id="followUpTitle">QUESTION 2</strong>
+        <span id="followUpScore"></span>
+      </div>
+      <p class="category-draw-kicker">THE NEXT MATCH</p>
+      <h2 id="categoryDrawTitle">CATEGORY CARD SHUFFLE</h2>
+      <p class="category-draw-instructions">All five subjects are shown. The cards shuffle before one is drawn.</p>
+      <div class="category-card-deck" id="categoryCardDeck" aria-label="Shuffled subject cards"></div>
+      <div class="category-stamp" id="categoryStamp" hidden>
+        <span class="category-stamp-icon" id="categoryStampIcon" aria-hidden="true"></span>
+        <strong id="categoryStampName"></strong>
+      </div>
+      <section class="question-deck-stage" id="questionDeckStage" hidden aria-label="Question card draw">
+        <p class="question-deck-kicker">DECK DIVE</p>
+        <h3 id="questionDeckCategory"></h3>
+        <div class="question-card-deck" id="questionCardDeck" aria-live="polite"></div>
+      </section>
+      <p class="category-draw-status" id="categoryDrawStatus">Shuffling the categories...</p>
+    </div>
+  </div>
+
+  <!-- =========================================================
+       OVERLAY: QUIZ DUEL ARENA
+  ========================================================== -->
+  <div class="modal-backdrop" id="duelOverlay" hidden role="dialog" aria-modal="true" aria-labelledby="duelTitle">
+    <div class="duel-modal">
+      <h2 class="sr-only" id="duelTitle">Quiz Showdown Duel</h2>
+      <div class="duel-matchup-bar">
+        <div class="fighter-chip fighter-a" id="duelFighterA">
+          <span class="fighter-team">CONTENDER 1</span>
+          <div class="fighter-identity">
+            <strong class="fighter-name" id="duelNameA">Player 1</strong>
+            <span class="fighter-prize" id="duelPrizeA"></span>
+          </div>
+        </div>
+
+        <div class="duel-timer-box">
+          <svg class="timer-svg" viewBox="0 0 80 80" aria-hidden="true">
+            <defs>
+              <linearGradient id="timerLaserGradient" x1="0%" y1="0%" x2="100%" y2="100%">
+                <stop offset="0%" stop-color="#ffb0ba" />
+                <stop offset="52%" stop-color="#f0445d" />
+                <stop offset="100%" stop-color="#a8092c" />
+              </linearGradient>
+            </defs>
+            <circle class="timer-track" cx="40" cy="40" r="34"></circle>
+            <circle class="timer-progress" id="timerCircle" cx="40" cy="40" r="34"></circle>
+          </svg>
+          <span class="timer-seconds" id="timerSeconds">5</span>
+        </div>
+
+        <div class="fighter-chip fighter-b" id="duelFighterB">
+          <span class="fighter-team">CONTENDER 2</span>
+          <div class="fighter-identity">
+            <strong class="fighter-name" id="duelNameB">Player 2</strong>
+            <span class="fighter-prize" id="duelPrizeB"></span>
+          </div>
+        </div>
+      </div>
+      <p class="duel-prize-line" id="duelPrizeLine">WINNER TAKES ₱1,000</p>
+
+      <div class="buzzer-strip" hidden>
+        <span class="buzzer-hint">Operator selects a player to start their 5-second turn</span>
+        <div class="buzzer-buttons">
+          <button class="buzzer-btn buzz-a" id="btnBuzzA" type="button">
+            <span class="buzz-dot dot-a" aria-hidden="true"></span>
+            <span id="buzzLabelA">Player 1</span> <kbd>Q</kbd>
+          </button>
+          <button class="buzzer-btn buzz-b" id="btnBuzzB" type="button">
+            <span class="buzz-dot dot-b" aria-hidden="true"></span>
+            <span id="buzzLabelB">Player 2</span> <kbd>W</kbd>
+          </button>
+        </div>
+      </div>
+
+      <div class="question-stage">
+        <div class="question-meta">
+          <span class="q-category" id="questionCategory">CHRISTMAS TRIVIA</span>
+          <span class="q-round" id="questionRound">ROUND 1</span>
+        </div>
+        <h3 class="question-text" id="questionText">Loading question...</h3>
+        <p class="verbal-answer-note" id="verbalAnswerNote">
+          Click a player to start their 5-second answer turn.
+        </p>
+        <div class="answer-choices" id="answerChoices" hidden aria-label="Multiple-choice answers"></div>
+      </div>
+
+      <div class="answer-judge" id="answerJudge" hidden>
+        <p class="answer-judge-prompt">
+          Host check — expected answer: <strong id="expectedAnswer"></strong>
+        </p>
+        <div class="answer-judge-actions">
+          <button class="btn-judge btn-judge-correct" id="btnJudgeCorrect" type="button">Mark Correct</button>
+          <button class="btn-judge btn-judge-incorrect" id="btnJudgeIncorrect" type="button">Mark Incorrect</button>
+        </div>
+      </div>
+
+      <div class="duel-feedback" id="duelFeedback" hidden>
+        <p class="feedback-msg" id="feedbackMsg"></p>
+      </div>
+
+      <div class="duel-footer" hidden>
+        <div class="duel-nav">
+          <button class="btn-hero btn-gold btn-sm" id="btnCloseDuel" type="button" hidden>
+            <span class="btn-shimmer" aria-hidden="true"></span>
+            <span class="btn-label">Continue Tournament →</span>
+          </button>
+        </div>
+      </div>
+    </div>
+    <div class="defeat-fx" id="defeatFx" aria-hidden="true"></div>
+  </div>
+
+  <div class="champion-crowning" id="championCrowning" hidden aria-hidden="true">
+    <div class="champion-crowning-spotlight"></div>
+    <div class="champion-crowning-rays"></div>
+    <div class="champion-crowning-content">
+      <svg class="champion-crown" viewBox="0 0 160 120" aria-hidden="true">
+        <path d="M14 35 45 58 66 13l15 47 38-41 12 52-14 30H39L14 35Z" />
+        <path d="M39 101h78M43 112h70" />
+        <circle cx="66" cy="76" r="5" /><circle cx="91" cy="76" r="5" />
+      </svg>
+      <p class="champion-crowning-kicker">THE MOMENT OF TRUTH</p>
+      <h1 id="championCrowningName">CHAMPION</h1>
+      <p class="champion-crowning-caption">YOUR TOURNAMENT CHAMPION</p>
+    </div>
+    <div class="champion-crowning-particles" id="championCrowningParticles"></div>
+  </div>
+
+  <div class="champion-suspense" id="championSuspense" hidden aria-hidden="true">
+    <span>ALL OR NOTHING</span>
+  </div>
+
+  <div class="modal-backdrop champion-modal-backdrop" id="championChoiceOverlay" hidden role="dialog" aria-modal="true" aria-labelledby="championChoiceTitle">
+    <section class="champion-prize-card champion-choice-card">
+      <p class="champion-prize-kicker">TOURNAMENT CHAMPION</p>
+      <h2 id="championChoiceTitle"><span id="championChoiceName">Champion</span>, the prize is yours</h2>
+      <div class="champion-prize-display">
+        <p class="champion-prize-value" id="championChoiceBalance">₱16,000</p>
+        <span id="championChoiceStack"></span>
+      </div>
+      <p class="champion-prize-copy">Keep your prize, or risk it on one more question.</p>
+      <p class="champion-risk-terms">Correct: win an extra ₱9,000. Wrong or timeout: lose half your current prize.</p>
+      <div class="champion-prize-actions">
+        <button class="btn-secondary" id="btnKeepPrize" type="button">Keep the prize</button>
+        <button class="btn-hero btn-gold btn-sm" id="btnRiskPrize" type="button">
+          <span class="btn-shimmer" aria-hidden="true"></span>
+          <span class="btn-label">Risk it for +₱9,000</span>
+        </button>
+      </div>
+    </section>
+  </div>
+
+  <div class="modal-backdrop champion-modal-backdrop champion-risk-backdrop" id="championRiskOverlay" hidden role="dialog" aria-modal="true" aria-labelledby="championRiskTitle">
+    <section class="champion-prize-card champion-risk-card">
+      <p class="champion-prize-kicker">IMPOSSIBLE CHAMPION'S CHALLENGE</p>
+      <h2 id="championRiskTitle">One answer for +₱9,000</h2>
+      <div class="champion-risk-balance">
+        <span>Current prize: <strong id="championRiskBalance">₱16,000</strong></span>
+        <span id="championRiskStack"></span>
+      </div>
+      <div class="champion-risk-question">
+        <p id="championRiskCategory">CATEGORY</p>
+        <h3 id="championRiskQuestionText"></h3>
+        <p class="champion-risk-answer" id="championRiskExpectedAnswer" hidden>
+          Host check — expected answer: <strong id="championRiskExpectedAnswerText"></strong>
+        </p>
+      </div>
+      <div class="duel-timer-box champion-risk-timer-box">
+        <svg class="timer-svg" viewBox="0 0 80 80" aria-hidden="true">
+          <defs>
+            <linearGradient id="championRiskTimerGradient" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" stop-color="#fff3a6" />
+              <stop offset="52%" stop-color="#e4b85c" />
+              <stop offset="100%" stop-color="#ff8c35" />
+            </linearGradient>
+          </defs>
+          <circle class="timer-track" cx="40" cy="40" r="34"></circle>
+          <circle class="timer-progress" id="championRiskTimerCircle" cx="40" cy="40" r="34"></circle>
+        </svg>
+        <span class="timer-seconds" id="championRiskTimerSeconds">5</span>
+        <button class="btn-timer-start" id="btnStartChampionRiskTimer" type="button">START TIMER</button>
+      </div>
+      <p class="champion-risk-note" id="championRiskNote">Answer aloud. The host will judge your answer.</p>
+      <div class="champion-risk-actions" id="championRiskJudgement" hidden>
+        <button class="btn-judge btn-judge-correct" id="btnChampionRiskCorrect" type="button">Correct — add ₱9,000</button>
+        <button class="btn-judge btn-judge-incorrect" id="btnChampionRiskIncorrect" type="button">Wrong — halve prize</button>
+      </div>
+      <div class="champion-risk-result" id="championRiskFeedback" hidden>
+        <p id="championRiskFeedbackText"></p>
+        <button class="btn-hero btn-gold btn-sm" id="btnFinishChampionRisk" type="button">
+          <span class="btn-shimmer" aria-hidden="true"></span>
+          <span class="btn-label">Claim Prize</span>
+        </button>
+      </div>
+    </section>
+    <div class="champion-result-particles" id="championResultParticles" aria-hidden="true"></div>
+  </div>
+
+  <div class="champion-finale" id="championFinale" hidden role="dialog" aria-modal="true" aria-labelledby="championFinaleTitle">
+    <div class="champion-finale-spotlight"></div>
+    <div class="champion-finale-confetti" id="championFinaleConfetti" aria-hidden="true"></div>
+    <div class="champion-finale-content">
+      <svg class="champion-finale-crown" viewBox="0 0 160 120" aria-hidden="true">
+        <path d="M14 35 45 58 66 13l15 47 38-41 12 52-14 30H39L14 35Z" />
+        <path d="M39 101h78M43 112h70" />
+        <circle cx="66" cy="76" r="5" /><circle cx="91" cy="76" r="5" />
+      </svg>
+      <p class="champion-finale-kicker">TOURNAMENT CHAMPION</p>
+      <h2 id="championFinaleTitle">CHAMPION</h2>
+      <p class="champion-finale-result" id="championFinaleResult"></p>
+      <strong class="champion-finale-prize" id="championFinalePrize">₱0</strong>
+      <button class="btn-hero btn-gold btn-sm" id="btnFinishChampionFinale" type="button">
+        <span class="btn-shimmer" aria-hidden="true"></span>
+        <span class="btn-label">FINISH</span>
+      </button>
+    </div>
+  </div>
+
+  <!-- =========================================================
+       MODAL: MANAGE PLAYER LIST
+  ========================================================== -->
+  <div class="modal-backdrop" id="lotModal" hidden role="dialog" aria-modal="true" aria-labelledby="lotModalTitle">
+    <div class="lot-modal-card">
+      <div class="modal-top">
+        <h3 id="lotModalTitle">Manage Shared Player Lot</h3>
+        <button class="btn-icon-close" id="btnCloseLotModal" type="button" aria-label="Close modal">✕</button>
+      </div>
+      <p class="modal-sub">
+        Enter exactly 16 participants (one per line or comma-separated). The wheel selects matchups, and a player advances after winning the round's first-to target.
+      </p>
+
+      <label class="field-label" for="lotTextarea">Shared Player List</label>
+      <textarea id="lotTextarea" rows="6" placeholder="Juan, Maria, Pedro, Ana..."></textarea>
+
+      <div class="lot-modal-actions">
+        <button class="btn-secondary" id="btnResetDemoLot" type="button">Load Sample Lot</button>
+        <button class="btn-hero btn-gold btn-sm" id="btnApplyLot" type="button">
+          <span class="btn-shimmer" aria-hidden="true"></span>
+          <span class="btn-label">Save Shared Lot</span>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <div id="floatingPopups" aria-hidden="true"></div>
+  <div class="screen-wipe" id="screenWipe" aria-hidden="true" hidden></div>
+
+  <script src="audio.js?v=final-clash-standard-audio-20261214"></script>
+  <script src="particles.js?v=smooth-motion-20261212"></script>
+  <script src="questions.js?v=20261210-workbook-bank"></script>
+  <script src="roulette.js?v=wheel-idle-song-fade-20261213"></script>
+  <script src="app.js?v=final-clash-corners-same-time-20261214"></script>
+</body>
+</html>

@@ -1,0 +1,85 @@
+/* Layout without list scrollbar */
+main { padding: 72px 16px 20px; }
+.card.wide { width: min(100%, 820px); padding: 24px; }
+.lists { grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); margin: 18px 0; }
+.chips { display: grid; grid-template-columns: repeat(auto-fill, minmax(78px, 1fr)); max-height: none; overflow: visible; }
+.chips span { padding: 4px 6px; font-size: .72rem; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.modal { scrollbar-width: none; }
+
+/* Wreath wheel */
+.wheel-wrap { width: min(84%, 400px, 44vh); margin: 34px auto 30px; }
+#wheel { border: 4px solid #fff; box-shadow: none; }
+#wreath { position: absolute; top: -10%; left: -10%; width: 120%; height: 120%; pointer-events: none; z-index: 1; }
+.pointer { z-index: 3; top: -4px; border-top-color: #d3172f; }
+.hub { z-index: 2; background: #fff; border-color: #d3172f; }
+
+/* Bunting */
+.bunting {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 11;
+  display: flex;
+  justify-content: center;
+  gap: 4px;
+  pointer-events: none;
+}
+
+.bunting span {
+  width: min(5vw, 46px);
+  height: 58px;
+  padding-top: 8px;
+  text-align: center;
+  font: 700 min(3.4vw, 1.7rem) "Mountains of Christmas", cursive;
+  color: #fff8ea;
+  background: #b3122e;
+  clip-path: polygon(0 0, 100% 0, 50% 100%);
+  transform-origin: top;
+  animation: swing 2.4s ease-in-out infinite alternate;
+}
+
+.bunting span:nth-child(even) { background: #17603c; animation-delay: -1.2s; }
+.bunting span.gap { visibility: hidden; width: 14px; }
+
+@keyframes swing {
+  from { transform: rotate(-4deg); }
+  to { transform: rotate(4deg); }
+}
+
+/* Confetti */
+.confetti { position: fixed; top: -14px; width: 9px; height: 14px; z-index: 40; pointer-events: none; }
+
+/* Quiz pop-up */
+.quiz-box { width: min(100%, 660px); }
+.question { font-size: 1.35rem; font-weight: 600; margin: 18px 0; }
+.choices { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 18px; }
+.choices div {
+  padding: 14px;
+  border-radius: 14px;
+  background: rgba(255, 248, 234, .1);
+  border: 2px solid rgba(244, 201, 93, .4);
+}
+.choices div.correct { background: #1c7a4a; border-color: #f4c95d; font-weight: 600; }
+
+/* Intro title: two-tier layout */
+#partyName {
+  white-space: pre-line;
+  font-family: "Playfair Display", serif;
+  font-style: italic;
+  font-weight: 700;
+  font-size: clamp(1.15rem, 4vw, 1.75rem);
+  line-height: 1.35;
+  color: #fff3d6;
+  margin: 8px 0 6px;
+}
+
+#partyName::first-line {
+  font-family: "Poppins", sans-serif;
+  font-style: normal;
+  font-weight: 800;
+  font-size: clamp(1.6rem, 6vw, 2.8rem);
+  letter-spacing: 0;
+  text-transform: uppercase;
+  color: var(--gold);
+}
