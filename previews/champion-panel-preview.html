@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Champion panel preview</title>
+  <link rel="stylesheet" href="../game/styles.css">
+  <style>
+    body { min-height: 100vh; overflow: hidden; }
+    .bg-stage { position: fixed; inset: 0; z-index: 0; }
+    .preview-label { position: fixed; z-index: 200; top: 14px; left: 18px; color: #ffe28c; font: 700 12px/1.2 'Plus Jakarta Sans', sans-serif; letter-spacing: .14em; text-transform: uppercase; opacity: .78; }
+    .champion-preview { z-index: 60; }
+    .champion-preview[hidden] { display: none; }
+    .champion-preview .champion-choice-card { animation: championCardArrival .8s cubic-bezier(.16,1,.3,1) both; }
+    .champion-preview .champion-prize-kicker { animation: championTextRise .55s .1s both; }
+    .champion-preview h2 { animation: championTextRise .65s .2s both; }
+    .champion-preview .champion-prize-display { animation: prizeReveal .85s .35s cubic-bezier(.16,1,.3,1) both; }
+    .champion-preview .champion-prize-copy,
+    .champion-preview .champion-risk-terms { animation: championTextRise .6s .6s both; }
+    .champion-preview .champion-prize-actions { animation: championTextRise .6s .78s both; }
+    .preview-replay { position: fixed; z-index: 200; right: 18px; bottom: 18px; padding: 10px 16px; border: 1px solid rgba(255,226,140,.58); border-radius: 999px; color: #fff2ca; background: rgba(26,12,16,.88); font: 700 13px 'Plus Jakarta Sans',sans-serif; cursor: pointer; }
+    @keyframes championCardArrival { from { opacity: 0; transform: translateY(35px) scale(.93); filter: brightness(.6); } to { opacity: 1; transform: none; filter: brightness(1); } }
+    @keyframes prizeReveal { 0% { opacity: 0; transform: scale(.72); filter: blur(7px); } 70% { opacity: 1; transform: scale(1.08); filter: blur(0); } 100% { transform: scale(1); } }
+    @media (max-width: 700px) { .preview-label { top: 8px; left: 10px; font-size: 10px; } }
+  </style>
+</head>
+<body data-round-theme="final">
+  <div class="bg-stage" aria-hidden="true">
+    <div class="aurora-layer aurora-1"></div><div class="aurora-layer aurora-2"></div>
+    <div class="spotlight spotlight-left"></div><div class="spotlight spotlight-right"></div>
+    <div class="studio-vignette"></div><div class="stage-floor"></div>
+  </div>
+  <span class="preview-label">Champion panel · animated preview</span>
+  <div class="champion-crowning is-revealing" id="championCrowning" aria-hidden="true">
+    <div class="champion-crowning-spotlight"></div><div class="champion-crowning-rays"></div>
+    <div class="champion-crowning-content">
+      <svg class="champion-crown" viewBox="0 0 160 120" aria-hidden="true"><path d="M14 35 45 58 66 13l15 47 38-41 12 52-14 30H39L14 35Z"/><path d="M39 101h78M43 112h70"/><circle cx="66" cy="76" r="5"/><circle cx="91" cy="76" r="5"/></svg>
+      <p class="champion-crowning-kicker">THE MOMENT OF TRUTH</p><h1>ANDREA</h1><p class="champion-crowning-caption">YOUR TOURNAMENT CHAMPION</p>
+    </div><div class="champion-crowning-particles" id="previewParticles"></div>
+  </div>
+  <div class="modal-backdrop champion-modal-backdrop champion-preview" id="championChoiceOverlay" role="dialog" aria-modal="true" aria-labelledby="championChoiceTitle" hidden>
+    <section class="champion-prize-card champion-choice-card">
+      <p class="champion-prize-kicker">TOURNAMENT CHAMPION</p>
+      <h2 id="championChoiceTitle"><span>Andrea</span>, the prize is yours</h2>
+      <div class="champion-prize-display">
+        <p class="champion-prize-value">₱16,000</p>
+        <span class="champion-choice-stack"><span class="coin-purse"><span class="coin-stack-visual"><i class="coin-disc" style="bottom:0"></i><i class="coin-disc" style="bottom:2px"></i><i class="coin-disc" style="bottom:4px"></i></span><span class="coin-amount">₱16k</span></span></span>
+      </div>
+      <p class="champion-prize-copy">Keep your prize, or risk it on one more question.</p>
+      <p class="champion-risk-terms">Correct: win an extra ₱9,000. Wrong or timeout: lose half your current prize.</p>
+      <div class="champion-prize-actions">
+        <button class="btn-secondary" type="button">Keep the prize</button>
+        <button class="btn-hero btn-gold btn-sm" type="button"><span class="btn-shimmer" aria-hidden="true"></span><span class="btn-label">Risk it for +₱9,000</span></button>
+      </div>
+    </section>
+  </div>
+  <button class="preview-replay" type="button" onclick="replayChampionPreview()">↻ Replay animation</button>
+  <script>
+    const overlay = document.getElementById('championChoiceOverlay');
+    const crown = document.getElementById('championCrowning');
+    let revealTimeout;
+    function animatePrize() {
+      const node = document.querySelector('.champion-prize-value');
+      const start = performance.now(), duration = 1300, end = 16000;
+      function tick(now) {
+        const progress = Math.min((now - start) / duration, 1);
+        node.textContent = '₱' + Math.round(end * (1 - Math.pow(1 - progress, 3))).toLocaleString('en-US');
+        if (progress < 1) requestAnimationFrame(tick);
+      }
+      requestAnimationFrame(tick);
+    }
+    function replayChampionPreview() {
+      clearTimeout(revealTimeout);
+      overlay.hidden = true;
+      crown.hidden = false; crown.classList.remove('is-revealing'); void crown.offsetWidth; crown.classList.add('is-revealing');
+      document.getElementById('previewParticles').innerHTML = '';
+      for (let i = 0; i < 34; i++) {
+        const p = document.createElement('i'); p.className = 'champion-burst-particle';
+        p.style.setProperty('--dx', `${(Math.random()-.5)*90}vw`); p.style.setProperty('--dy', `${(Math.random()-.5)*90}vh`);
+        p.style.setProperty('--particle-delay', `${Math.random()*.28}s`); p.style.setProperty('--particle-duration', `${1.5+Math.random()*1.2}s`);
+        p.style.setProperty('--particle-color', ['#ffd45e','#fff2bd','#ff8b5c','#f5d7ff'][i%4]); document.getElementById('previewParticles').append(p);
+      }
+      revealTimeout = setTimeout(() => { crown.hidden = true; overlay.hidden = false; document.querySelector('.champion-prize-value').textContent = '₱0'; animatePrize(); }, 3200);
+    }
+    replayChampionPreview();
+  </script>
+</body>
+</html>

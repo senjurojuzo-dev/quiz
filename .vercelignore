@@ -1,0 +1,3 @@
+# Keep setup notes and SQL schema in GitHub, not in the public deployment.
+database/
+.htaccess

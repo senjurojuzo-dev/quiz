@@ -1,0 +1,13 @@
+Options -Indexes
+DirectoryIndex index.html
+
+<IfModule mod_rewrite.c>
+  RewriteEngine On
+  RewriteRule ^database(?:/|$) - [F,L,NC]
+</IfModule>
+
+<IfModule mod_authz_core.c>
+  <FilesMatch "(?i)(^\.|\.(?:env|ini|log|sql|sqlite3?|bak|backup|old|orig|save))$">
+    Require all denied
+  </FilesMatch>
+</IfModule>

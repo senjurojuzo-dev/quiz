@@ -1,0 +1,247 @@
+/* Base */
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+:root {
+  --red: #b3122e;
+  --green: #0f5132;
+  --gold: #f4c95d;
+  --cream: #fff8ea;
+}
+
+body {
+  min-height: 100vh;
+  font-family: "Poppins", sans-serif;
+  color: var(--cream);
+  background: radial-gradient(circle at top, #1d6b47, #0a2e20 55%, #05160f);
+  background-attachment: fixed;
+}
+
+main {
+  min-height: 100vh;
+  display: grid;
+  place-items: center;
+  padding: 70px 16px 30px;
+}
+
+h1, h2 {
+  font-family: "Mountains of Christmas", cursive;
+  color: var(--gold);
+  text-shadow: 0 3px 12px rgba(0, 0, 0, .5);
+}
+
+h1 { font-size: clamp(2.4rem, 7vw, 4.2rem); line-height: 1.15; }
+h2 { font-size: clamp(1.8rem, 5vw, 2.8rem); }
+h3 { font-size: .85rem; letter-spacing: 2px; text-transform: uppercase; color: var(--gold); margin-bottom: 10px; }
+
+/* Cards and screens */
+.card {
+  position: relative;
+  width: min(100%, 620px);
+  padding: 36px 28px;
+  text-align: center;
+  background: linear-gradient(160deg, rgba(140, 14, 38, .95), rgba(80, 6, 22, .97));
+  border: 2px solid var(--gold);
+  border-radius: 22px;
+  box-shadow: 0 0 0 6px rgba(244, 201, 93, .15), 0 25px 60px rgba(0, 0, 0, .5);
+}
+
+.card.wide { width: min(100%, 860px); }
+
+.screen { display: none; }
+.screen.active { display: block; animation: rise .5s ease; }
+
+@keyframes rise {
+  from { opacity: 0; transform: translateY(20px); }
+}
+
+.icon { font-size: 3.2rem; }
+.eyebrow { letter-spacing: 5px; text-transform: uppercase; font-size: .8rem; }
+.sub { opacity: .85; margin: 6px 0 22px; }
+
+#ruleText {
+  padding: 0;
+  margin: 28px auto 0;
+  min-height: 0;
+  display: grid;
+  place-items: center start;
+  text-align: left;
+  line-height: 1.65;
+}
+@media (max-width: 520px) {
+  #ruleText { margin-top: 22px; }
+}
+
+/* Buttons */
+.btn {
+  font: 600 1rem "Poppins", sans-serif;
+  padding: 12px 30px;
+  border: 2px solid var(--gold);
+  border-radius: 50px;
+  background: linear-gradient(#ffe29a, #e0a92e);
+  color: #4a0b16;
+  cursor: pointer;
+  transition: transform .15s, box-shadow .15s;
+}
+
+.btn:hover:not(:disabled) { transform: translateY(-2px); box-shadow: 0 8px 20px rgba(244, 201, 93, .4); }
+.btn:disabled { opacity: .45; cursor: not-allowed; }
+.btn.ghost { background: transparent; color: var(--cream); }
+.btn.small { font-size: .8rem; padding: 8px 18px; }
+.btn.big { font-size: 1.2rem; padding: 16px 40px; }
+
+.row { display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; }
+
+/* Player lists */
+.lists {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 16px;
+  margin: 26px 0;
+}
+
+.lists > div {
+  background: rgba(0, 0, 0, .22);
+  border-radius: 14px;
+  padding: 16px;
+  min-height: 130px;
+}
+
+.chips { display: flex; flex-wrap: wrap; gap: 6px; justify-content: center; max-height: 220px; overflow-y: auto; }
+.chips span { background: var(--green); border-radius: 20px; padding: 4px 12px; font-size: .8rem; }
+.chips.gold span { background: var(--gold); color: #4a0b16; font-weight: 600; }
+
+/* Pop-up wheel */
+.modal {
+  position: fixed;
+  inset: 0;
+  z-index: 20;
+  display: none;
+  place-items: center;
+  padding: 14px;
+  background: rgba(2, 10, 7, .82);
+  overflow-y: auto;
+}
+
+.modal.open { display: grid; }
+.modal-box { padding: 22px; animation: rise .35s ease; }
+
+.close {
+  position: absolute;
+  top: 12px;
+  right: 16px;
+  background: none;
+  border: 0;
+  color: var(--cream);
+  font-size: 1.3rem;
+  cursor: pointer;
+}
+
+.close:disabled { opacity: .3; }
+
+.wheel-wrap {
+  position: relative;
+  width: min(100%, 440px, 52vh);
+  margin: 14px auto;
+}
+
+#wheel {
+  display: block;
+  width: 100%;
+  border-radius: 50%;
+  border: 8px solid var(--gold);
+  box-shadow: 0 0 30px rgba(244, 201, 93, .45);
+}
+
+.pointer {
+  position: absolute;
+  top: -6px;
+  left: 50%;
+  transform: translateX(-50%);
+  border-left: 16px solid transparent;
+  border-right: 16px solid transparent;
+  border-top: 36px solid var(--cream);
+  filter: drop-shadow(0 3px 4px rgba(0, 0, 0, .6));
+  z-index: 2;
+}
+
+.hub {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 58px;
+  height: 58px;
+  display: grid;
+  place-items: center;
+  font-size: 1.6rem;
+  background: var(--red);
+  border: 4px solid var(--gold);
+  border-radius: 50%;
+}
+
+.versus {
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  align-items: center;
+  gap: 10px;
+  margin: 12px 0;
+}
+
+.versus span { font: 700 1.8rem "Mountains of Christmas", cursive; color: var(--gold); }
+
+.fighter {
+  font: 600 1rem "Poppins", sans-serif;
+  min-height: 62px;
+  padding: 10px;
+  color: var(--cream);
+  background: rgba(0, 0, 0, .3);
+  border: 2px dashed var(--gold);
+  border-radius: 14px;
+  overflow-wrap: anywhere;
+}
+
+.fighter.pickable { cursor: pointer; border-style: solid; background: var(--green); }
+.fighter.pickable:hover { background: var(--gold); color: #4a0b16; }
+
+.status { min-height: 26px; margin-bottom: 10px; }
+
+.champion .versus, .champion .wheel-wrap { display: none; }
+.champion .status { font: 700 3rem "Mountains of Christmas", cursive; color: var(--gold); margin: 30px 0; }
+
+/* Snow and lights */
+#snow { position: fixed; inset: 0; pointer-events: none; z-index: 30; overflow: hidden; }
+
+.flake {
+  position: absolute;
+  top: -20px;
+  color: #fff;
+  animation: fall linear infinite;
+}
+
+@keyframes fall {
+  to { transform: translate(40px, 105vh) rotate(360deg); }
+}
+
+.lights {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  display: flex;
+  justify-content: space-around;
+  border-top: 2px solid #222;
+  z-index: 10;
+}
+
+.lights i {
+  width: 12px;
+  height: 18px;
+  border-radius: 50%;
+  background: currentColor;
+  box-shadow: 0 0 14px 4px currentColor;
+  animation: blink 1.6s ease-in-out infinite alternate;
+}
+
+@keyframes blink {
+  to { opacity: .35; }
+}
